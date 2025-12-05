@@ -1,0 +1,127 @@
+<!DOCTYPE>
+<html lang="en">    
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>JS Forms</title>
+
+        <style>
+            body {
+                font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+                margin: 20px;
+                align-items: center;
+                justify-content: center;
+                background-color: #bab6b6;
+            }
+            #heading {
+                text-align: center;
+                margin-bottom: 20px;
+            }
+            form {
+                max-width:350px;
+                margin: 0 auto;
+                border: 2px solid #ccc;
+                padding: 20px;
+                border-radius: 5px;
+                align-items: center;
+                background-color: #fffefe;
+            }
+            label {
+                display: inline-block;
+                width: 100px;
+            }
+            input[type="text"],
+            input[type="email"],
+            input[type="password"],
+            input[type="number"],
+            input[type="tel"],
+            select {
+                width: 200px;
+                padding: 5px;
+                margin-bottom: 10px;
+            }
+            input[type="submit"] {
+                padding: 5px 15px;
+                background-color: #4CAF50;
+                color: white;
+                border: none;
+                cursor: pointer;
+                border-radius: 3px;
+                align-items: center;
+            }
+            input[type="submit"]:hover {
+                background-color: #45a049;
+            }
+        </style>
+        <script>
+            function validateForm() {
+                var name = document.getElementById("name").value;
+                var email = document.getElementById("email").value;
+                var password = document.getElementById("password").value;
+                var age = document.getElementById("age").value;
+
+                if (name === "" || email === "" || password === "" || age === "") {
+                    alert("Please fill in all the fields.");
+                    return false;
+                }
+                if(age<18 || age>60){
+                    alert("Age must be between 18 and 60.");
+                    return false;
+                }
+                return true;
+
+                alert("Form submitted successfully!");
+            }
+            document.addEventListener("submit", function(onclick) {
+                if (!validateForm()) {
+                    event.preventDefault();
+                }
+            });
+        </script>
+    </head>
+    
+    <body>
+        <div id="heading">
+            <h1>JavaScript Form Validation</h1>
+            <h3>Registration Form</h3>
+            <h6>*All fields are required</h6>
+            <h6>*Age must be between 18 and 60</h6>
+        <div id="root">
+        </div>
+        <div id="root">
+            <form>
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required><br><br>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required><br><br>
+
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required><br><br>
+
+                <label for="age">Age:</label>
+                <input type="number" id="age" name="age" min="1" max="120"><br><br>
+
+                <label for="gender">Gender:</label>
+                <select id="gender" name="gender">
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                </select><br><br>
+
+                <label for="country">Country:</label>
+                <select id="country" name="country">
+                    <option value="india">India</option>
+                    <option value="usa">USA</option>
+                    <option value="canada">Canada</option>
+                </select><br><br>
+
+                <label for="phone">Phone:</label>
+                <input type="tel" id="phone" name="phone" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"><br><br>
+
+                <input type="submit" value="Submit">
+            </form>
+        </div>
+    </body>
+</html>
